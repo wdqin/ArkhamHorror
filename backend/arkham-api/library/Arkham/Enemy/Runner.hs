@@ -1558,18 +1558,24 @@ instance RunMessage EnemyAttrs where
       Heal.pushHealedAfter DamageType (toTarget a) source (enemyDamage a)
       pure $ a & tokensL %~ removeAllTokens Token.Damage & defeatedL .~ False
     Msg.DealDamage (EnemyTarget eid) damageAssignment | eid == enemyId -> do
-      let
-        source = damageAssignmentSource damageAssignment
-        damageEffect = damageAssignmentDamageEffect damageAssignment
-        damageAmount = damageAssignmentAmount damageAssignment
-      canDamage <- sourceCanDamageEnemy eid source
-      when canDamage do
-        Lifted.checkWhen $ Window.WouldTakeDamage source (toTarget a) damageAmount DamageDirect
-        Lifted.checkWhen $ Window.DealtDamage source damageEffect (toTarget a) damageAmount
-        Lifted.checkAfter $ Window.DealtDamage source damageEffect (toTarget a) damageAmount
-        Lifted.checkWhen $ Window.TakeDamage source damageEffect (toTarget a) damageAmount
-        push $ Damaged (EnemyTarget eid) damageAssignment
-        Lifted.checkAfter $ Window.TakeDamage source damageEffect (toTarget a) damageAmount
+      swarm <- case enemyPlacement of
+        AsSwarm {} -> pure Nothing
+        _ -> selectOne $ InPlayEnemy (SwarmOf eid)
+      case swarm of
+        Just member -> push $ Msg.DealDamage (EnemyTarget member) damageAssignment
+        Nothing -> do
+          let
+            source = damageAssignmentSource damageAssignment
+            damageEffect = damageAssignmentDamageEffect damageAssignment
+            damageAmount = damageAssignmentAmount damageAssignment
+          canDamage <- sourceCanDamageEnemy eid source
+          when canDamage do
+            Lifted.checkWhen $ Window.WouldTakeDamage source (toTarget a) damageAmount DamageDirect
+            Lifted.checkWhen $ Window.DealtDamage source damageEffect (toTarget a) damageAmount
+            Lifted.checkAfter $ Window.DealtDamage source damageEffect (toTarget a) damageAmount
+            Lifted.checkWhen $ Window.TakeDamage source damageEffect (toTarget a) damageAmount
+            push $ Damaged (EnemyTarget eid) damageAssignment
+            Lifted.checkAfter $ Window.TakeDamage source damageEffect (toTarget a) damageAmount
       pure a
     Damaged (EnemyTarget eid) damageAssignment'' | eid == enemyId -> do
       let source = damageAssignment''.source
