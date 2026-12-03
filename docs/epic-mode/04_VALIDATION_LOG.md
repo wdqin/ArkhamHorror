@@ -1,6 +1,6 @@
 # 验证日志与阶段决策 | 史诗模式
 
-这是轻量、持续追加的记录，不要求另写每日周报。当前尚未执行任何PoC任务；无实测结果。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
+这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01；T02 有部分运行证据。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
 
 ## 1. 当日记录（每次复制一份，尽量5行）
 
@@ -47,7 +47,7 @@
 ## 5. 决策门记录
 
 ### D3 · 技术
-- 原版启动/导入证据：未测
+- 原版启动与战役双调查员导入已有记录，独立剧本与正式回合待验。见 [T02 进度](#t02-progress)。
 - 异变接入最小实验：未测
 - 阻塞与备选：未测
 - 结论：待确认（继续集成 / 降级设计验证 / 暂停）
@@ -73,3 +73,20 @@
 - 最终决定：Go / Pivot / Stop/Archive（待Owner填写）
 
 不因已有设计投入或已花时间默认继续。若仅验证趣味未验证集成，必须标记技术假设仍开放。
+
+<a id="t01-evidence"></a>
+## 2026-12-03 · T01 已完成
+
+- **定位。** 实际 origin 为 `https://github.com/wdqin/ArkhamHorror.git`。原版对照 `6ca3a2d89856daaabf76fd78cf28e8a340ddd604` 可在其上游 `halogenandtoast/ArkhamHorror` 查询。审查时开发分支为 `dev@b6dbd3ea7d72b218c17f1b5cdcc6b4af63e05a32`。以前的文档导入记录 `64598a6ec` 只有日志模板。本次新增的 [开发基线](T01_DEVELOPMENT_BASELINE.md) 包含依赖、启动命令、指南、仓库结构、资产权利、估算与阻塞。
+- **原版源码记录。** `git reflog show HEAD --date=iso-strict` 显示 04:35 UTC 已检出 `6ca3a2d89`，下次分支变动在构建之后。Cloud 本机 `tmp/cloud-setup/install.sh` 记录安装及构建参数；`install-replay.log` 记录 npm 安装 429 个包、Vite 构建 10.63 秒；`backend-build.log` 记录 API 链接安装、完成 291 项；`backend-tests.log` 记录独立的 Hspec 运行，576 例、0 失败。这三份输出时间在 05:03–05:05 UTC，已直接引用。以上日志位于同一 `tmp/cloud-setup/` 目录，只保存在该 Cloud 实例。
+- **本机运行。** Compose 容器 `arkham-dev-db-1` 为 healthy，容器内执行 `postgres --version` 得 14.6。通过 3000 端口对 `/`、`/health`、`/api/v1/site-settings` 逐一 GET，均为 200；设置响应实际解析为含 `assetHost` 的 JSON 对象。Chromium 登录页、登录请求和对局刷新均为 200。复用原版 dist 与 API；此次未执行 README 的 Docker 快速安装或源码 watch 流程。
+- **公网证据范围。** 已有 Chromium 历史数据库仅按域名和已知游戏路由只读核对，记录试玩域名首页 6 次、同一对局路由 3 次访问。访问次数不能证明每次登录或渲染成功；上述状态码、设置解析和刷新断言均为 Cloud 本机实测。本次无新增公网验收。
+- **开发分支。** `/workspace/work/dev-merge-tc.log`、`dev-merge-tests.log`、`dev-merge-vite.log` 对应开发前端类型检查、3/3 测试及 16.05 秒的 Vite 构建；产物在独立目录。合并时末次类型检查与 3 项测试通过。`/workspace/work/dev-merge-backend.log` 最后一项为 686/6644，构建被中止；`dev-merge-runner.log` 记录单模块检查时 GHC 接口 unit ID 不匹配。保留该限制，未将原版 576 项结果计入 dev。
+- **依据与用时。** T01 的固定提交、可复现启动方案、指南核查、估算和阻塞列表均已交付。固定版没有 Homebrew 指南，已阅读并固定后续上游文档版本。原版源码与浏览器两条路径均有实证。Owner / Agent 实际总用时未计，Owner 预计可在 5–10 分钟内复核。下一任务为 T02。
+
+<a id="t02-progress"></a>
+## 2026-12-03 · T02 部分完成
+
+- 既有 `/workspace/work/arkham-acceptance/game_check.py` 使用仓库中的 `frontend/harness/fixtures/decks/20344.json`（Roland Banks）和 `101.json`（Daisy Walker），通过卡组 API 导入。其建局参数为 `campaignId=01`、`scenarioId=null`、`playerCount=2`、`multiplayerVariant=Solo`。已有 ID 文件为同目录 `acceptance-game-id`。
+- 本次仅登录已有测试账号并读取记录。首次查询使用了与该客户端不符的认证格式，游戏和卡组 GET 返回 401；按项目客户端实现重查，两项均为 200。卡组列表含两份 Playtest 卡组，已有对局 `ef410f52-7f73-4bd9-9008-7476a8329e02` 返回 Solo、Roland Banks、Daisy Walker、待处理提示 `ContinueCampaign`。
+- 本机 Chromium 登录后打开这局，从页面运行状态读取 ID、两位调查员与提示，刷新并断言三项相同，通过。没有推进游戏。尚缺 Chapter 1 **独立剧本**中对两副牌合法性的验收和进入正式回合、实际操控两人的记录，T02 保留未勾选。
