@@ -74,6 +74,13 @@ import * as Message from '@/arkham/types/Message'
 import { type Question } from '@/arkham/types/Question'
 import type { Source } from '@/arkham/types/Source'
 import { TarotCard, tarotCardDecoder, tarotCardImage } from '@/arkham/types/TarotCard'
+import {
+  clearDraftMockDecklist,
+  loadDraftMockDecklist,
+  loadDraftMockSetupState,
+  updateDraftMockSetupSummary,
+  type DraftMockSetupState,
+} from '@/arkham/draft/storage'
 import Campaign from '@/arkham/components/Campaign.vue'
 import CampaignLog from '@/arkham/components/CampaignLog.vue'
 import CampaignSettings from '@/arkham/components/CampaignSettings.vue'
@@ -126,6 +133,9 @@ export interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), { spectate: false })
+
+const draftMockSetupState = ref<DraftMockSetupState | null>(loadDraftMockSetupState(props.gameId))
+const draftMockSetupSummaryDismissed = ref(false)
 
 const debug = useDebug()
 const ai = useAi()
@@ -427,6 +437,17 @@ const choices = computed(() => {
 const gameOver = computed(() => game.value?.gameState.tag === 'IsOver')
 const question = computed(() => (playerId.value ? game.value?.question[playerId.value] : null))
 
+const submittedDraftMockDecklist = ref(false)
+const autoResolveDraftMockStandaloneSettings = computed(
+  () => draftMockSetupState.value?.autoResolveStandaloneSettings === true,
+)
+const draftMockSetupSummary = computed(
+  () => draftMockSetupState.value?.standaloneSetupSummary ?? [],
+)
+const showDraftMockSetupSummary = computed(
+  () => draftMockSetupSummary.value.length > 0 && !draftMockSetupSummaryDismissed.value,
+)
+
 function questionTag(q: Question | null | undefined): string | null {
   if (!q) return null
   if (q.tag === 'QuestionLabel') return q.question.tag
@@ -629,6 +650,23 @@ const websocketUrl = computed(() => {
   return buildWebsocketUrl(`/api/v1/arkham/games/${props.gameId}${spectatePrefix}`, userStore.token)
 })
 
+async function refreshCurrentGame() {
+  await fetchGame(props.gameId, props.spectate).then(
+    async ({ game: newGame, playerId: newPlayerId, multiplayerMode, eventId }) => {
+      preloadImages(newGame)
+      ;(window as Window & { g?: Arkham.Game }).g = newGame
+      game.value = newGame
+      solo.value = multiplayerMode === 'Solo'
+      // Engage the Epic event this game belongs to even when the URL lacks
+      // ?event (e.g. entered via the join / take-a-seat path).
+      gamePayloadEventId.value = eventId
+      updateGameLog(newGame.log)
+      playerId.value = newPlayerId
+      ready.value = true
+    },
+  )
+}
+
 watch(
   // Also react to `spectate`: the same Game.vue instance is reused when an
   // organizer toggles between the Spectate (organizer) and Game (play-my-seat)
@@ -639,20 +677,7 @@ watch(
     const [newId] = newVals
     if (!newId) return
     if (oldVals && newId === oldVals[0] && newVals[1] === oldVals[1]) return
-    await fetchGame(props.gameId, props.spectate).then(
-      async ({ game: newGame, playerId: newPlayerId, multiplayerMode, eventId }) => {
-        preloadImages(newGame)
-        ;(window as Window & { g?: Arkham.Game }).g = newGame
-        game.value = newGame
-        solo.value = multiplayerMode === 'Solo'
-        // Engage the Epic event this game belongs to even when the URL lacks
-        // ?event (e.g. entered via the join / take-a-seat path).
-        gamePayloadEventId.value = eventId
-        updateGameLog(newGame.log)
-        playerId.value = newPlayerId
-        ready.value = true
-      },
-    )
+    await refreshCurrentGame()
   },
   { immediate: true },
 )
@@ -678,6 +703,9 @@ const gameCardOnlyDecoder = JsonDecoder.object<GameCardOnly>(
 // Socket Handling
 const onError = () => {
   processing.value = false
+  if (loadDraftMockDecklist(props.gameId)) {
+    submittedDraftMockDecklist.value = false
+  }
   if (game.value && oldQuestion.value) {
     setGameQuestion(oldQuestion.value)
   }
@@ -800,7 +828,7 @@ function skipAllTriggers() {
   sendSkipFor(first.playerId, first.choiceIdx)
 }
 
-const { send, close } = useWebSocket(websocketUrl, {
+const { send, close, status: websocketStatus } = useWebSocket(websocketUrl, {
   autoReconnect: true,
   onError,
   onConnected,
@@ -1617,6 +1645,52 @@ async function chooseDeckList(deckList: object): Promise<void> {
   }
 }
 
+async function maybeSubmitDraftMockDecklist(): Promise<void> {
+  if (submittedDraftMockDecklist.value || props.spectate || game.value?.id !== props.gameId || !playerId.value) return
+  if (websocketStatus.value !== 'OPEN') return
+  if (questionTag(game.value.question[playerId.value]) !== 'ChooseDeck') return
+
+  const decklist = loadDraftMockDecklist(props.gameId)
+  if (!decklist) return
+
+  submittedDraftMockDecklist.value = true
+  await chooseDeckList(decklist)
+}
+
+watch([game, playerId, websocketStatus], () => {
+  const decklist = loadDraftMockDecklist(props.gameId)
+  if (
+    decklist &&
+    game.value &&
+    Object.values(game.value.investigators).some(
+      (investigator) => investigator.cardCode.replace(/^c/, '') === decklist.investigator_code,
+    )
+  ) {
+    clearDraftMockDecklist(props.gameId)
+  }
+
+  void maybeSubmitDraftMockDecklist().catch((e: unknown) => {
+    submittedDraftMockDecklist.value = false
+    console.error(e)
+  })
+})
+
+watch(
+  () => props.gameId,
+  () => {
+    submittedDraftMockDecklist.value = false
+    draftMockSetupState.value = loadDraftMockSetupState(props.gameId)
+    draftMockSetupSummaryDismissed.value = false
+  },
+)
+
+async function onDraftMockSetupRandomized(summary: string[]) {
+  updateDraftMockSetupSummary(props.gameId, summary)
+  draftMockSetupState.value = loadDraftMockSetupState(props.gameId)
+  draftMockSetupSummaryDismissed.value = false
+  await refreshCurrentGame()
+}
+
 async function choosePaymentAmounts(amounts: Record<string, number>): Promise<void> {
   if (game.value && !props.spectate) {
     oldQuestion.value = game.value.question
@@ -2269,6 +2343,8 @@ onUnmounted(() => {
           :game="game"
           :scenario="game.scenario"
           :playerId="playerId"
+          :autoResolve="autoResolveDraftMockStandaloneSettings"
+          @randomized="onDraftMockSetupRandomized"
         />
         <StandaloneScenario
           v-else-if="game.scenario && !gameOver"
@@ -2280,6 +2356,15 @@ onUnmounted(() => {
           @update="update"
           @toggleRealityAcidLight="toggleRealityAcidLight"
         />
+        <aside v-if="showDraftMockSetupSummary" class="draft-setup-summary">
+          <div>
+            <strong>Draft setup randomized</strong>
+            <ul>
+              <li v-for="entry in draftMockSetupSummary" :key="entry">{{ entry }}</li>
+            </ul>
+          </div>
+          <button type="button" @click="draftMockSetupSummaryDismissed = true">Dismiss</button>
+        </aside>
         <div
           class="sidebar"
           :class="{ 'sidebar--empty-log': gameLog.length === 0 }"
@@ -2547,6 +2632,45 @@ onUnmounted(() => {
   height: calc(100vh - 80px - var(--epic-bar-height, 0px));
   display: flex;
   flex: 1;
+}
+
+.draft-setup-summary {
+  position: absolute;
+  z-index: 10;
+  top: 92px;
+  left: 16px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: 50vh;
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  color: var(--text);
+  background: var(--box-background);
+  border: 1px solid var(--box-border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.draft-setup-summary strong {
+  color: var(--title);
+}
+
+.draft-setup-summary ul {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+  margin: 8px 0 0;
+}
+
+.draft-setup-summary button {
+  justify-self: end;
+  color: white;
+  background: var(--spooky-green);
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-weight: 700;
 }
 
 .socketWarning {

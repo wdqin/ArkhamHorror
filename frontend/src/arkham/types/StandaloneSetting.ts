@@ -64,7 +64,7 @@ export type StandaloneSetting
       recordable: RecordableType,
       label: string,
       key: string,
-      selected: boolean | null
+      selected: string | null
       content: { key: string }[]
       ifRecorded?: SettingCondition[]
     }

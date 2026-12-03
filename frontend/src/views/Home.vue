@@ -91,6 +91,10 @@ const toggleNewGame = () => {
   })
 }
 
+const openDraftMock = () => {
+  router.push({ path: '/draft/zoey' })
+}
+
 const toggleImportGame = () => {
   showImportGame.value = !showImportGame.value
 }
@@ -124,6 +128,9 @@ const dismissNotification = (notification: AppNotification) => {
             <div class="header-actions">
               <button v-if="currentUser" class="secondary-cta" type="button" @click="toggleImportGame">
                 {{ $t('home.loadGame') }}
+              </button>
+              <button v-if="currentUser" class="secondary-cta" type="button" @click="openDraftMock">
+                Draft Mode Mock
               </button>
               <PrimaryButton :label="$t('newGame')" @click="toggleNewGame" />
             </div>

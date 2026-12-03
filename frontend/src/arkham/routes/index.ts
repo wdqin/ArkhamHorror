@@ -30,6 +30,13 @@ export default [
     props: true,
   },
   {
+    path: '/draft/zoey',
+    name: 'DraftMock',
+    component: () => import('@/arkham/views/DraftMock.vue'),
+    meta: { requiresAuth: true, title: "Arkham Horror: Draft Mode Mock" },
+    props: true,
+  },
+  {
     path: '/events/:id',
     name: 'OrganizerDashboard',
     component: () => import('@/arkham/views/OrganizerDashboard.vue'),
