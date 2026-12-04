@@ -3,6 +3,7 @@ module Arkham.Scenario.Scenarios.TheGathering (setupTheGathering, theGathering, 
 import Arkham.Act.Cards qualified as Acts
 import Arkham.Agenda.Cards qualified as Agendas
 import Arkham.Asset.Cards qualified as Assets
+import Arkham.Campaign.Option (CampaignOption (CampaignVariant))
 import Arkham.Campaigns.NightOfTheZealot.Import
 import Arkham.ChaosToken
 import Arkham.Classes
@@ -11,6 +12,7 @@ import Arkham.EncounterSet qualified as Set
 import Arkham.Enemy.Cards qualified as Enemies
 import Arkham.Exception
 import Arkham.Helpers.FlavorText
+import Arkham.Helpers.Modifiers (ModifierType (AdditionalResources), everyoneGets)
 import Arkham.Helpers.Query
 import Arkham.Helpers.Scenario hiding (getIsReturnTo)
 import Arkham.Helpers.Xp
@@ -27,7 +29,7 @@ import Arkham.Trait (Trait (Ghoul))
 
 newtype TheGathering = TheGathering ScenarioAttrs
   deriving stock Generic
-  deriving anyclass (IsScenario, HasModifiersFor)
+  deriving anyclass IsScenario
   deriving newtype (Show, ToJSON, FromJSON, Entity, Eq)
 
 theGathering :: Difficulty -> TheGathering
@@ -41,6 +43,12 @@ theGathering difficulty =
     , " study hallway parlor"
     , "   .   cellar  .     "
     ]
+
+-- Private standalone experiment. The absent key keeps existing games on printed rules.
+instance HasModifiersFor TheGathering where
+  getModifiersFor (TheGathering attrs) =
+    when (getMetaKeyDefault "epicT03Resources" False attrs) $
+      everyoneGets attrs [AdditionalResources 1]
 
 instance HasChaosTokenValue TheGathering where
   getChaosTokenValue iid chaosTokenFace (TheGathering attrs) = case chaosTokenFace of
@@ -87,6 +95,12 @@ setupTheGathering _attrs = do
 
 instance RunMessage TheGathering where
   runMessage msg s@(TheGathering attrs) = runQueueT $ scenarioI18n $ case msg of
+    HandleOption (CampaignVariant variant)
+      | variant == "epic-t03-resources" || variant == "epic-t03-off" -> do
+          standalone <- getIsStandalone
+          pure $ if standalone
+            then TheGathering $ setMetaKey "epicT03Resources" (variant == "epic-t03-resources") attrs
+            else s
     StandaloneSetup -> do
       setChaosTokens $ chaosBagContents attrs.difficulty
       pure s
