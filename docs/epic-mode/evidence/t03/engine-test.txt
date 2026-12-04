@@ -1,0 +1,32 @@
+2026-12-04 · GHC 9.12.2 · acd0edd75d6dfbd8fde0a561d241a938a99ea41b
+
+Stack focused test (output from suite invocation to completion)
+
+arkham-api    > test (suite: spec, args: --match "Emergency Cache" --seed 303 +RTS -N4 -RTS)
+
+
+Arkham.Event.Events.EmergencyCache
+  Emergency Cache
+T03 initial seed=571520528507581043 card=d313a0c2-c7b6-4e60-b48a-a5d3a0053188
+    should increase the investigators resources by 3 [✔]
+T03 default/off: resources=5->8 actions=3->2
+T03 on: resources=5->9 actions=3->2
+T03 on->off: resources=5->8 actions=3->2
+    resolves the same card with the Epic T03 switch off, on and switched off again [✔]
+
+Finished in 0.1764 seconds
+2 examples, 0 failures
+
+
+
+arkham-api    > Test suite spec passed
+Completed 3 action(s).
+
+Full spec binary, --seed 303 +RTS -N4 -RTS (T03 and summary lines)
+
+T03 initial seed=-6611343602012301800 card=3bf03e4a-fdb0-4ce8-8d5a-6cd0478443b6
+T03 default/off: resources=5->8 actions=3->2
+T03 on: resources=5->9 actions=3->2
+T03 on->off: resources=5->8 actions=3->2
+Finished in 16.8438 seconds
+581 examples, 0 failures

@@ -1,6 +1,6 @@
 # 验证日志与阶段决策 | 史诗模式
 
-这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01，2026-12-04 已核验 T02。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
+这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01，2026-12-04 已核验 T02 和 T03。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
 
 ## 1. 当日记录（每次复制一份，尽量5行）
 
@@ -47,10 +47,9 @@
 ## 5. 决策门记录
 
 ### D3 · 技术
-- 原版双控独立剧本、合法卡组导入、第一轮双方行动及刷新续玩均已通过，可进入 T03。见 [T02 验收证据](#t02-evidence)。
-- 异变接入最小实验：未测
-- 阻塞与备选：未测
-- 结论：待确认（继续集成 / 降级设计验证 / 暂停）
+- [T02 原版基线](#t02-evidence)已覆盖独立建局、双牌组合法性、双控行动及刷新续玩。
+- [T03 引擎对照](#t03-evidence)已证明可按每局开关改变同一游戏事件的结算，关闭后恢复原版结果。
+- **工程结论为继续集成。** 可按计划进入 T04。正式异变的规则选择和整局试玩留待后续阶段。
 
 ### D6 · 原型
 - 轮抽、XP、合法性及导入：未测
@@ -133,3 +132,36 @@ python3 docs/epic-mode/evidence/t02/smoke.py --repo "$game_checkout" \
 **探索过程与边界。** 当前实例没有上次的外部 `game_check.py`，使用仓库自带的 harness 认证和 fixture。首次核对导入回读时，服务端卡号带序列化前缀 `c`，逐字比较失败；归一该前缀后逐项比对通过。探索局 `7a3849db-78c5-4832-825a-79cc8127db00` 也完成了双控、刷新与续玩，但引擎从默认全池抽得 Dread Curse（07039）和 2026 核心盒的 Pursued（12102），因此另开上述初版核心盒验收局。旧战役 `ef410f52-7f73-4bd9-9008-7476a8329e02` 没有收到本次操作。验收止于首个调查回合的刷新续玩，证明范围为该运行实例；数据库重启恢复和剧本结局未测。下一任务是 T03 隔离异变实验，D3 技术门仍待该实验。Owner / Agent 实际总用时未计，预计 5 分钟可复核日志。
 
 **脚本复跑。** 相同弱点种子再次导入相同卡表。首次复跑在 Roland 选牌后因脚本等待卡组行消失而超时，服务端已登记 Roland。改为等服务端登记角色后，重新建局 `0989da9f-3398-4ca9-b3fe-5afe7b3a3693` 完整跑通：两人各取资源、刷新相等、Daisy 续行动均通过，输出末行为 `complete`。
+
+<a id="t03-evidence"></a>
+## 2026-12-04 · T03 已完成 · D3 技术门通过
+
+**结论。** 在原版结算链上，《The Gathering》的独立剧本实例可以按开关提供额外资源。Roland 打出同一张 Emergency Cache（01088），默认获得 3 资源，开启后获得 4，显式关闭后又获得 3。游戏事件、牌张和起始状态均相同。实验取值 +1 只用于区分结算结果。实现与测试提交为 `acd0edd75d6dfbd8fde0a561d241a938a99ea41b`，父提交为 T02 交付 `45b5134997c70b25c25cc37c352178eacbfb38aa`。
+
+| 剧本收到的开关操作 | 起始资源 / 行动 | 打出事件后的预期资源 | 实际资源 / 行动 | 牌的去向 |
+|---|---|---:|---|---|
+| 默认关闭，无选项 | 5 / 3 | 8 | 8 / 2 | 同一实体牌进入弃牌堆 |
+| 开启 `epic-t03-resources` | 5 / 3 | 9 | 9 / 2 | 同上 |
+| 开启，再送入 `epic-t03-off` | 5 / 3 | 8 | 8 / 2 | 同上 |
+
+**实验方法。** 仓库原有 Emergency Cache 的 +3 回归测试和 `AdditionalResources` 修正器。在现有原版回归旁新增一项 Hspec 对照。先生成一张有归属的牌并放入 Roland 手牌，用 `withRewind / cloneTestApp` 为三组复制同一局面、消息队列和引擎随机状态。每组只改变 `HandleOption (CampaignVariant …)` 的输入，然后调用同一个 `playCard`，由引擎处理出牌、消耗行动、获得资源和弃置。断言比较实际资源、剩余行动及弃牌的实体 ID；没有向任何试玩存档发请求。[对照测试](../../backend/arkham-api/tests/Arkham/Event/Events/EmergencyCacheSpec.hs) · [测试驱动](../../backend/arkham-api/tests/TestImport/New.hs)
+
+**代码接入位置。**
+
+- **模式标识。** 建局接口已有 `options → HandleOption` 的消息路径。本次只在独立《The Gathering》的处理器识别实验用 `CampaignVariant`，将布尔值写入本局 `scenarioMeta.epicT03Resources`。缺少此键时读作关闭。仓库已有的 Epic Multiplayer 是跨组联动功能，本实验使用独立的标识。[剧本开关与修正器](../../backend/arkham-api/library/Arkham/Scenario/Scenarios/TheGathering.hs) · [建局入口](../../backend/arkham-api/library/Api/Handler/Arkham/Games.hs)
+- **定义、实体与结算。** Core 卡定义 `emergencyCache` 为中立、费用 0，实体牌的 `pcId` 区分同版不同张。事件脚本仍是 `onPlay $ gainResources you 3`。开关开启时剧本的 `HasModifiersFor` 通过 `everyoneGets` 提供 `AdditionalResources 1`。调查员处理 `Do (TakeResources …)` 时汇总修正，按修正后的数值发出 `GainsResources` 窗口并放置资源。本次是调查员层面的剧本修正，其作用范围包括走这条结算路径的其他资源获取；T03 的实测触发仅取 Emergency Cache。[卡定义](../../backend/arkham-api/library/Arkham/Event/Cards/NightOfTheZealot.hs) · [实体牌](../../backend/arkham-api/library/Arkham/Card/PlayerCard.hs) · [事件脚本](../../backend/arkham-api/library/Arkham/Event/Events/EmergencyCache.hs) · [资源结算](../../backend/arkham-api/library/Arkham/Investigator/Runner.hs)
+- **存档与展示。** 现有独立剧本重建路径会传递场景 meta；导出结构为 `campaignData.currentData.gameMode.That.meta`。前端解码该 meta，卡牌详情仍读取卡库中的印刷规则文本。本次只实测引擎结算，数据库重启恢复、浏览器开关及动态规则文字均未验收。[剧本重建](../../backend/arkham-api/library/Arkham/Game/Runner.hs) · [存档导出](../../backend/arkham-api/library/Api/Arkham/Export.hs) · [前端剧本解码](../../frontend/src/arkham/types/Scenario.ts) · [卡牌详情](../../frontend/src/arkham/components/CardOverlay.vue)
+
+**复现命令。** 在交付提交的仓库根目录执行以下命令，本机工具链与依赖见 T01。第一行用于此 Cloud 实例。测试只在内存中创建局面，可直接复跑。
+
+```sh
+source /workspace/ArkhamHorror/tmp/cloud-setup/activate.sh
+cd backend
+stack --lock-file error-on-write --no-terminal --jobs 4 test --fast \
+  --ghc-options '-DDEVELOPMENT -j4' arkham-api:test:spec \
+  --test-arguments='--match "Emergency Cache" --seed 303 +RTS -N4 -RTS'
+```
+
+**实测输出。** 交付分支聚焦运行 `2 examples, 0 failures`，引擎初始种子 `571520528507581043`，实体牌 `d313a0c2-c7b6-4e60-b48a-a5d3a0053188`。对照三组依次输出 `resources=5->8`、`5->9`、`5->8`，均为 `actions=3->2`。另在 `backend/arkham-api/` 运行本次构建的完整 `.stack-work/dist/x86_64-linux/ghc-9.12.2/build/spec/spec --seed 303 +RTS -N4 -RTS`，结果 `581 examples, 0 failures`。Hspec 的 303 用于测试运行；引擎初始种子和牌 UUID 随运行生成，三臂在同一次运行中共享它们。[原始输出节选](evidence/t03/engine-test.txt)
+
+**范围与限制。** 初次复用编译缓存时缺少 HIE 文件，主动中断该次构建，补齐同版缓存后，交付分支的库和测试正常构建。聚焦测试耗时 0.1764 秒，全套 Hspec 16.8438 秒，均不含编译。T02 的独立建局、两副合法卡组、双控行动和刷新续玩已从原日志复核，本次没有重开 T02。实验没有改数据库、原试玩存档或前端。D3 工程结论为继续集成，可进入 T04；未来接入选定的整局异变时可复用“局内标识 → 修正器 → 原版结算 → 关闭对照”这条路径。Owner / Agent 总用时未计，已有缓存时预计 5 分钟可复核。
