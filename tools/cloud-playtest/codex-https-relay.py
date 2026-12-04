@@ -11,7 +11,8 @@ import aiohttp
 
 POLL_URL = "https://codex-play.arkhorali.xyz/codex-relay/poll"
 CHUNK_SIZE = 16 * 1024
-MAX_BATCH_EVENTS = 8
+# Two 16 KiB chunks keep a base64-encoded poll below 44 KiB.
+MAX_BATCH_EVENTS = 2
 
 
 class SessionReset(Exception):

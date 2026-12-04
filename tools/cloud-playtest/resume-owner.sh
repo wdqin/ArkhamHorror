@@ -14,7 +14,7 @@ cd "$run_dir"
 umask 077
 exec 9>start.lock
 flock -x 9
-(cd "$source_dir"; printf '%s\n' '9ba66dff7129c8e57b656219af50a919a9348b172ae6c8378687a886444efe35  codex-https-relay.py' | sha256sum -c -)
+(cd "$source_dir"; printf '%s\n' '24e73638cbfea35f2430719c4a594dcbc713f811b0fbabe95c300fc208a86055  codex-https-relay.py' | sha256sum -c -)
 check_settings() {
     curl -fsS --max-time 4 -H "Host: $2" "http://127.0.0.1:$1/api/v1/site-settings" 2>/dev/null |
       python3 -c 'import json,sys; sys.exit(not bool(json.load(sys.stdin).get("assetHost")))' 2>/dev/null

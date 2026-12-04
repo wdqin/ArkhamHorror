@@ -48,7 +48,18 @@ def check():
     return all(code == "200" for code in status.values())
 
 
+def start_owner_publisher():
+    if os.environ.get("CODEX_ENVIRONMENT_ID") == OWNER:
+        # The worker holds a non-blocking lifetime lock. Repeated entry checks are safe.
+        state = Path("/workspace/work/arkham-relay")
+        state.mkdir(parents=True, exist_ok=True)
+        with (state / "t05-publisher.log").open("a") as log:
+            subprocess.Popen([sys.executable, str(HERE / "release-t05.py"), "watch"],
+                             stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+
+
 def main():
+    start_owner_publisher()
     if check():
         print("READY", ORIGIN + "/")
         return 0
