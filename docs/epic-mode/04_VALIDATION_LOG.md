@@ -1,6 +1,6 @@
 # 验证日志与阶段决策 | 史诗模式
 
-这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01；T02 有部分运行证据。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
+这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01，2026-12-04 已核验 T02。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
 
 ## 1. 当日记录（每次复制一份，尽量5行）
 
@@ -47,7 +47,7 @@
 ## 5. 决策门记录
 
 ### D3 · 技术
-- 原版启动与战役双调查员导入已有记录，独立剧本与正式回合待验。见 [T02 进度](#t02-progress)。
+- 原版双控独立剧本、合法卡组导入、第一轮双方行动及刷新续玩均已通过，可进入 T03。见 [T02 验收证据](#t02-evidence)。
 - 异变接入最小实验：未测
 - 阻塞与备选：未测
 - 结论：待确认（继续集成 / 降级设计验证 / 暂停）
@@ -90,3 +90,46 @@
 - 既有 `/workspace/work/arkham-acceptance/game_check.py` 使用仓库中的 `frontend/harness/fixtures/decks/20344.json`（Roland Banks）和 `101.json`（Daisy Walker），通过卡组 API 导入。其建局参数为 `campaignId=01`、`scenarioId=null`、`playerCount=2`、`multiplayerVariant=Solo`。已有 ID 文件为同目录 `acceptance-game-id`。
 - 本次仅登录已有测试账号并读取记录。首次查询使用了与该客户端不符的认证格式，游戏和卡组 GET 返回 401；按项目客户端实现重查，两项均为 200。卡组列表含两份 Playtest 卡组，已有对局 `ef410f52-7f73-4bd9-9008-7476a8329e02` 返回 Solo、Roland Banks、Daisy Walker、待处理提示 `ContinueCampaign`。
 - 本机 Chromium 登录后打开这局，从页面运行状态读取 ID、两位调查员与提示，刷新并断言三项相同，通过。没有推进游戏。尚缺 Chapter 1 **独立剧本**中对两副牌合法性的验收和进入正式回合、实际操控两人的记录，T02 保留未勾选。
+
+<a id="t02-evidence"></a>
+## 2026-12-04 · T02 已完成
+
+**验收局** `17d9d80a-93dc-4d3d-9e3f-538b04526875`。选用初版核心盒《狂热者之夜》第一幕 *The Gathering*（群集），Easy。API 建局参数含 `campaignId=null`、`scenarioId="01104"`、`multiplayerVariant="Solo"`、`playerCount=2`、`deckIds=[null,null]`、`includeTarotReadings=false`、`options=[]`。两个空位用于随后在页面选牌。返回的 `mode` 只有剧本分支 `That`，剧本 ID 为 `c01104`，起始提示为 `PickScenarioSettings`。同一 harness 账号控制两个座位，`aiPlayers={}`。完整请求、两个卡组 ID、逐动作快照与浏览器断言见 [运行日志](evidence/t02/core-run.jsonl)。
+
+**运行版本**由 API 返回的 `game.git` 和原版 checkout 的 HEAD 双重核对，均为 `6ca3a2d89856daaabf76fd78cf28e8a340ddd604`。复用 T01 的 PostgreSQL、已构建 API 和前端 dist，Chromium 156.0.8078.79。交接文档单独检出于 `3550eb7d95c2ae9f9735ba307c72f9d9b52c86ca`。检查时远端 dev 同 SHA，旧日志止于战役的 ContinueCampaign。验收局的引擎初始种子为 `-7813191986791516302`，读取自正常存档导出；建局 API 自行生成此种子。
+
+### 两副 0 XP 卡组
+
+| 调查员 / fixture | 常规构筑范围 | 必须加入的签名牌及专属弱点 | 本局随机基础弱点 |
+|---|---|---|---|
+| Roland Banks · 20344 | 守护者、中立 0–5，探求者 0–2 | Roland’s .38 Special（01006）、Cover Up（01007）各 1 | Mob Enforcer（01101） |
+| Daisy Walker · 101 | 探求者、中立 0–5，潜修者 0–2 | Daisy’s Tote Bag（01008）、The Necronomicon（01009）各 1 | Stubborn Detective（01103） |
+
+- 以固定版 `frontend/public/cards_en.json` 的角色背面条件、卡牌职业、等级、牌名及 `deck_limit` 逐项核验。两副各有 30 张常规牌，均为初版核心盒 0 级牌，同一调查员内按英文牌名合并计数，每名至多 2 张且满足卡面上限。角色要求的两张签名牌和一张随机基础弱点各计 1 张，分别合计 33 张。按原版无禁限表构筑。归档第一行的 `decks[].slots` 是最终逐卡号、张数和两次导入的 ID。[核验代码](evidence/t02/decks.py) · [最终卡表](evidence/t02/core-run.jsonl)
+- 使用两份 fixture 的副本。Roland 的 `01000` 是随机弱点占位，Daisy 的 `01102` 是预选弱点。为让总控可在同一 Chapter 1 卡池复现，将初版核心盒的 8 种真实基础弱点按实体张数展开为 10 张，用 Python `Random.sample` 无放回分给两人，种子 `6670615906136036147`。只替换两副牌的基础弱点槽。导入后分别 GET 回读并比对全部牌数，进入剧本后再次按卡号对照实际 `mode.That.playerDecks`。后端导入接口仅检查卡号已有实现。
+- 独立模式每位调查员单独计算 XP。0–9、10–19、20–29、30–39、40–49 XP 依次追加 0、1、2、3、4 张随机基础弱点，最高 49 XP。本局每人 0 XP，额外弱点均为 0，角色要求的随机基础弱点仍各 1 张。[规则参考 · Standalone Mode](https://arkhamdb.com/rules#Standalone_Mode)
+
+### 实际操作与恢复
+
+用游戏页面选择两副已导入的卡组，按引擎给出的普通选项选 Roland 领队、继续导言、两人保留起手牌、确认设置、揭示书房并放置两人，再选 Roland 先行动。设置中的回答通过与客户端相同的普通 `Answer` 提交，仅选择当前题目提供的选项。行动和刷新由 Playwright 操作真实页面。第 1 轮处于 `InvestigationPhase / InvestigatorTakesActionStep`，两人在书房，Roland 先手。
+
+| 剧本步骤 | 页面操作 | 实际资源 / 常规剩余行动 |
+|---|---|---|
+| 8 → 9 | Roland 点击可用的资源标记 | Roland 5 / 3 → 6 / 2，Daisy 仍为 5 / 3 |
+| 9 → 10 → 11 | Roland 点击 End turn，换 Daisy 点击资源 | Roland 结束回合并保有 6 资源；Daisy 5 / 3 → 6 / 2 |
+| 11 → 11 | 刷新同一游戏路由 | 页面及重新发出的游戏 GET 均为 200。对局 ID、两人 ID 和座位、轮次、当前行动者、资源、剩余行动、结束标记和行动记录均与刷新前一致。页面可见两人姓名及 Daisy 的 6 资源 |
+| 11 → 12 | 刷新后 Daisy 再点资源 | Daisy 6 / 2 → 7 / 1，行动记录为两次 Resource。Roland 仍为 6 资源，已结束回合 |
+
+**复查与重跑。** 在文档工作树根目录运行第一条命令，可离线查看原始证据。其余命令用于重跑，会新建对局及两副卡组。先按 [T01 启动说明](T01_DEVELOPMENT_BASELINE.md) 确认数据库与 API 可用。本机已有 5433 数据库，单独启动 `bash tmp/cloud-setup/start-api.sh`（原版根目录，3002）；在原版 `frontend/` 运行 `./node_modules/.bin/vite preview --host 127.0.0.1 --port 3011 --strictPort`。脚本需要 Python Playwright 和本机 Chromium。弱点种子可复现卡表，正常新开的游戏会有自己的游戏 ID 和洗牌结果。
+
+```sh
+jq -c 'select(.event=="browser reload" or .event=="complete")' docs/epic-mode/evidence/t02/core-run.jsonl
+game_checkout=/workspace/ArkhamHorror
+(cd "$game_checkout/frontend" && HARNESS_API_BASE=http://127.0.0.1:3002/api/v1 node harness/cli.mjs login >/dev/null)
+python3 docs/epic-mode/evidence/t02/smoke.py --repo "$game_checkout" \
+  --weakness-seed 6670615906136036147 --out "$(mktemp -d)/t02.jsonl"
+```
+
+**探索过程与边界。** 当前实例没有上次的外部 `game_check.py`，使用仓库自带的 harness 认证和 fixture。首次核对导入回读时，服务端卡号带序列化前缀 `c`，逐字比较失败；归一该前缀后逐项比对通过。探索局 `7a3849db-78c5-4832-825a-79cc8127db00` 也完成了双控、刷新与续玩，但引擎从默认全池抽得 Dread Curse（07039）和 2026 核心盒的 Pursued（12102），因此另开上述初版核心盒验收局。旧战役 `ef410f52-7f73-4bd9-9008-7476a8329e02` 没有收到本次操作。验收止于首个调查回合的刷新续玩，证明范围为该运行实例；数据库重启恢复和剧本结局未测。下一任务是 T03 隔离异变实验，D3 技术门仍待该实验。Owner / Agent 实际总用时未计，预计 5 分钟可复核日志。
+
+**脚本复跑。** 相同弱点种子再次导入相同卡表。首次复跑在 Roland 选牌后因脚本等待卡组行消失而超时，服务端已登记 Roland。改为等服务端登记角色后，重新建局 `0989da9f-3398-4ca9-b3fe-5afe7b3a3693` 完整跑通：两人各取资源、刷新相等、Daisy 续行动均通过，输出末行为 `complete`。
