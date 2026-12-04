@@ -1,0 +1,2769 @@
+{
+  "schema_version": 1,
+  "pool_basis": "hand_curated",
+  "catalog": {
+    "revision": "834d2bdf9feafc1df0fa81fcbede3e6f5482772c",
+    "path": "frontend/public/cards_en.json",
+    "git_blob": "4f0b3d56c4f8c55d38ed32ca4a651317ab59821f"
+  },
+  "rules": {
+    "mode": "standalone",
+    "taboo": false,
+    "rounds": 10,
+    "cards_per_pick": 3,
+    "options_per_round": 3,
+    "deck_size": 30,
+    "max_xp": 49,
+    "extra_basic_weakness_per_xp": 10,
+    "xp_bands": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        49
+      ]
+    ]
+  },
+  "investigators": {
+    "01001": {
+      "name": "Roland Banks",
+      "allowed_factions_max_level": {
+        "guardian": 5,
+        "neutral": 5,
+        "seeker": 2
+      },
+      "required_outside_30": {
+        "signature": "01006",
+        "signature_weakness": "01007",
+        "random_basic_weakness_base": 1
+      },
+      "cards": {
+        "01020": {
+          "name": "Machete",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Weapon",
+            "Melee"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "core",
+          "role": "可重复近战输出",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01020",
+          "sample_decks_with_print": 2
+        },
+        "01025": {
+          "name": "Vicious Blow",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "core",
+          "role": "战斗检定与额外伤害",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01025",
+          "sample_decks_with_print": 3
+        },
+        "01022": {
+          "name": "Evidence!",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "core",
+          "role": "击败敌人后发现线索",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01022",
+          "sample_decks_with_print": 1
+        },
+        "03023": {
+          "name": "Ever Vigilant",
+          "subtitle": null,
+          "level": 1,
+          "xp": 1,
+          "type": "event",
+          "traits": [
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "批量部署与费用折扣",
+          "pack_code": "ptc",
+          "source": "https://arkhamdb.com/card/03023",
+          "sample_decks_with_print": 0
+        },
+        "01088": {
+          "name": "Emergency Cache",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Supply"
+          ],
+          "slot": null,
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "core",
+          "role": "即时资源补给",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01088",
+          "sample_decks_with_print": 3
+        },
+        "02147": {
+          "name": "Bandolier",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item"
+          ],
+          "slot": "Body",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "扩充武器手部槽位",
+          "pack_code": "tece",
+          "source": "https://arkhamdb.com/card/02147",
+          "sample_decks_with_print": 0
+        },
+        "02148": {
+          "name": "Stand Together",
+          "subtitle": null,
+          "level": 3,
+          "xp": 3,
+          "type": "event",
+          "traits": [
+            "Spirit"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "双人抽牌与资源",
+          "pack_code": "tece",
+          "source": "https://arkhamdb.com/card/02148",
+          "sample_decks_with_print": 0
+        },
+        "02018": {
+          "name": "Teamwork",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "同地点物资调配",
+          "pack_code": "dwl",
+          "source": "https://arkhamdb.com/card/02018",
+          "sample_decks_with_print": 0
+        },
+        "02260": {
+          "name": "Leadership",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "支援队友检定",
+          "pack_code": "wda",
+          "source": "https://arkhamdb.com/card/02260",
+          "sample_decks_with_print": 0
+        },
+        "01016": {
+          "name": ".45 Automatic",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Weapon",
+            "Firearm"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "core",
+          "role": "有限弹药的单手输出",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01016",
+          "sample_decks_with_print": 3
+        },
+        "02184": {
+          "name": "Prepared for the Worst",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "core",
+          "role": "检索武器",
+          "pack_code": "bota",
+          "source": "https://arkhamdb.com/card/02184",
+          "sample_decks_with_print": 0
+        },
+        "01091": {
+          "name": "Overpower",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "core",
+          "role": "战斗检定与过牌",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01091",
+          "sample_decks_with_print": 1
+        },
+        "01040": {
+          "name": "Magnifying Glass",
+          "subtitle": null,
+          "level": 1,
+          "xp": 1,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tool"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "快速调查加成",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01040",
+          "sample_decks_with_print": 0
+        },
+        "01039": {
+          "name": "Deduction",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "成功调查追加线索",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01039",
+          "sample_decks_with_print": 0
+        },
+        "01037": {
+          "name": "Working a Hunch",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "快速免检取线索",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01037",
+          "sample_decks_with_print": 2
+        },
+        "08083": {
+          "name": "Medical Student",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic",
+            "Science"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "guardian",
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian",
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "盟友承伤与进场治疗",
+          "pack_code": "eoep",
+          "source": "https://arkhamdb.com/card/08083",
+          "sample_decks_with_print": 0
+        },
+        "03230": {
+          "name": "First Aid",
+          "subtitle": null,
+          "level": 3,
+          "xp": 3,
+          "type": "asset",
+          "traits": [
+            "Talent",
+            "Science"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "多次双重治疗",
+          "pack_code": "tpm",
+          "source": "https://arkhamdb.com/card/03230",
+          "sample_decks_with_print": 0
+        },
+        "03228": {
+          "name": "Inspiring Presence",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "检定成功后治疗并重整盟友",
+          "pack_code": "tpm",
+          "source": "https://arkhamdb.com/card/03228",
+          "sample_decks_with_print": 1
+        },
+        "04017": {
+          "name": "Survival Knife",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Weapon",
+            "Melee"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "敌方阶段反击",
+          "pack_code": "tfa",
+          "source": "https://arkhamdb.com/card/04017",
+          "sample_decks_with_print": 0
+        },
+        "01021": {
+          "name": "Guard Dog",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Creature"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "盟友承伤与反伤",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01021",
+          "sample_decks_with_print": 0
+        },
+        "02017": {
+          "name": "Taunt",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "主动接敌保护队友",
+          "pack_code": "dwl",
+          "source": "https://arkhamdb.com/card/02017",
+          "sample_decks_with_print": 0
+        },
+        "02108": {
+          "name": "Pathfinder",
+          "subtitle": null,
+          "level": 1,
+          "xp": 1,
+          "type": "asset",
+          "traits": [
+            "Talent"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "免费移动",
+          "pack_code": "tmm",
+          "source": "https://arkhamdb.com/card/02108",
+          "sample_decks_with_print": 0
+        },
+        "04103": {
+          "name": "Scene of the Crime",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight",
+            "Bold"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "第一行动免检取线索",
+          "pack_code": "tof",
+          "source": "https://arkhamdb.com/card/04103",
+          "sample_decks_with_print": 2
+        },
+        "03263": {
+          "name": "On the Hunt",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "遭遇阶段找敌人",
+          "pack_code": "bsr",
+          "source": "https://arkhamdb.com/card/03263",
+          "sample_decks_with_print": 2
+        },
+        "01029": {
+          "name": "Shotgun",
+          "subtitle": null,
+          "level": 4,
+          "xp": 4,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Weapon",
+            "Firearm"
+          ],
+          "slot": "Hand x2",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "按成功差值爆发伤害",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01029",
+          "sample_decks_with_print": 0
+        },
+        "01026": {
+          "name": "Extra Ammunition",
+          "subtitle": null,
+          "level": 1,
+          "xp": 1,
+          "type": "event",
+          "traits": [
+            "Supply"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "枪械补弹",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01026",
+          "sample_decks_with_print": 0
+        },
+        "06111": {
+          "name": "Daring",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "高图标攻击支援与过牌",
+          "pack_code": "sfk",
+          "source": "https://arkhamdb.com/card/06111",
+          "sample_decks_with_print": 2
+        },
+        "03024": {
+          "name": "Fieldwork",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Talent"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "进入有线索地点后加值",
+          "pack_code": "ptc",
+          "source": "https://arkhamdb.com/card/03024",
+          "sample_decks_with_print": 0
+        },
+        "01087": {
+          "name": "Flashlight",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tool"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "core",
+          "role": "降低地点隐蔽值",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01087",
+          "sample_decks_with_print": 0
+        },
+        "01090": {
+          "name": "Perception",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "core",
+          "role": "调查检定与过牌",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01090",
+          "sample_decks_with_print": 0
+        },
+        "02106": {
+          "name": "Brother Xavier",
+          "subtitle": "Pure of Spirit",
+          "level": 1,
+          "xp": 1,
+          "type": "asset",
+          "traits": [
+            "Ally"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "盟友分担伤害与恐惧",
+          "pack_code": "tmm",
+          "source": "https://arkhamdb.com/card/02106",
+          "sample_decks_with_print": 0
+        },
+        "03106": {
+          "name": "Heroic Rescue",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Spirit",
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "代受攻击并反击",
+          "pack_code": "eotp",
+          "source": "https://arkhamdb.com/card/03106",
+          "sample_decks_with_print": 0
+        },
+        "02105": {
+          "name": "Emergency Aid",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight",
+            "Science"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "治疗调查员或盟友的伤害",
+          "pack_code": "tmm",
+          "source": "https://arkhamdb.com/card/02105",
+          "sample_decks_with_print": 1
+        },
+        "02261": {
+          "name": "\"I've had worse…\"",
+          "subtitle": null,
+          "level": 4,
+          "xp": 4,
+          "type": "event",
+          "traits": [
+            "Spirit"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "抵消伤害恐惧并获得资源",
+          "pack_code": "wda",
+          "source": "https://arkhamdb.com/card/02261",
+          "sample_decks_with_print": 0
+        },
+        "03021": {
+          "name": "True Grit",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Talent"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "守护同地点队友的生命",
+          "pack_code": "ptc",
+          "source": "https://arkhamdb.com/card/03021",
+          "sample_decks_with_print": 0
+        },
+        "05022": {
+          "name": "Steadfast",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "按剩余生命理智支援检定",
+          "pack_code": "tcu",
+          "source": "https://arkhamdb.com/card/05022",
+          "sample_decks_with_print": 1
+        },
+        "05154": {
+          "name": "Hawk-Eye Folding Camera",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tool"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "清空地点后成长",
+          "pack_code": "wos",
+          "source": "https://arkhamdb.com/card/05154",
+          "sample_decks_with_print": 0
+        },
+        "02149": {
+          "name": "Art Student",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "进场免检取线索",
+          "pack_code": "tece",
+          "source": "https://arkhamdb.com/card/02149",
+          "sample_decks_with_print": 0
+        },
+        "05110": {
+          "name": "Crack the Case",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "清空地点后分配资源",
+          "pack_code": "tsn",
+          "source": "https://arkhamdb.com/card/05110",
+          "sample_decks_with_print": 3
+        },
+        "03020": {
+          "name": ".32 Colt",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Weapon",
+            "Firearm"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "大弹仓单手武器",
+          "pack_code": "ptc",
+          "source": "https://arkhamdb.com/card/03020",
+          "sample_decks_with_print": 1
+        },
+        "10020": {
+          "name": "Cleaning Kit",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tool"
+          ],
+          "slot": "Accessory",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "枪械弹药补给",
+          "pack_code": "fhvp",
+          "source": "https://arkhamdb.com/card/10020",
+          "sample_decks_with_print": 0
+        },
+        "04104": {
+          "name": "Marksmanship",
+          "subtitle": null,
+          "level": 1,
+          "xp": 1,
+          "type": "event",
+          "traits": [
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "跨地点射击支援",
+          "pack_code": "tof",
+          "source": "https://arkhamdb.com/card/04104",
+          "sample_decks_with_print": 0
+        },
+        "04305": {
+          "name": "Flamethrower",
+          "subtitle": null,
+          "level": 5,
+          "xp": 5,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Weapon",
+            "Firearm"
+          ],
+          "slot": "Body. Hand x2",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "聚敌范围输出",
+          "pack_code": "sha",
+          "source": "https://arkhamdb.com/card/04305",
+          "sample_decks_with_print": 0
+        },
+        "04018": {
+          "name": "Venturer",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Wayfarer"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "盟友承伤与补弹",
+          "pack_code": "tfa",
+          "source": "https://arkhamdb.com/card/04018",
+          "sample_decks_with_print": 1
+        },
+        "03022": {
+          "name": "\"Let me handle this!\"",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Spirit"
+          ],
+          "slot": null,
+          "factions": [
+            "guardian"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "guardian"
+          ],
+          "zone": "experimental",
+          "role": "接手队友的遭遇牌",
+          "pack_code": "ptc",
+          "source": "https://arkhamdb.com/card/03022",
+          "sample_decks_with_print": 1
+        }
+      },
+      "packs": {
+        "breach": {
+          "name": "破门清敌",
+          "synergy": "砍刀提供可重复攻击，重击补伤害；击败敌人后用证据接线索。",
+          "cards": [
+            "01020",
+            "01025",
+            "01022"
+          ],
+          "xp": 0
+        },
+        "deploy": {
+          "name": "低费部署",
+          "synergy": "紧急储备备资，用永远警惕压缩资产部署；弹药带腾出武器手位。",
+          "cards": [
+            "03023",
+            "01088",
+            "02147"
+          ],
+          "xp": 1
+        },
+        "team-supply": {
+          "name": "双人补给",
+          "synergy": "同地点一起补牌补钱，再按需交换物资；领导力可投入队友的检定。",
+          "cards": [
+            "02148",
+            "02018",
+            "02260"
+          ],
+          "xp": 3
+        },
+        "sidearm": {
+          "name": "备用火力",
+          "synergy": "战前准备找枪，压制提高射击成功率并在成功时补牌。",
+          "cards": [
+            "01016",
+            "02184",
+            "01091"
+          ],
+          "xp": 0
+        },
+        "forensics": {
+          "name": "现场取证",
+          "synergy": "放大镜提高调查值，推理提高成功收益，灵光一闪可在检定困难时直接取线索。",
+          "cards": [
+            "01040",
+            "01039",
+            "01037"
+          ],
+          "xp": 1
+        },
+        "triage": {
+          "name": "前线救护",
+          "synergy": "医学生进场回复并承伤，升级急救同时处理伤害与恐惧；振奋人心可在成功检定后治疗盟友。",
+          "cards": [
+            "08083",
+            "03230",
+            "03228"
+          ],
+          "xp": 3
+        },
+        "counter": {
+          "name": "守住敌人",
+          "synergy": "嘲讽把敌人拉到自己面前，敌方阶段分配伤害时，警犬受伤可反伤，调查员自己受伤可触发生存刀。",
+          "cards": [
+            "04017",
+            "01021",
+            "02017"
+          ],
+          "xp": 0
+        },
+        "patrol": {
+          "name": "抢占现场",
+          "synergy": "无交战时探路者可免费到位并保留第一行动取证；若追猎已令敌人出现在本地点，则原地调查现场可取两条线索。",
+          "cards": [
+            "02108",
+            "04103",
+            "03263"
+          ],
+          "xp": 1
+        },
+        "shotgun": {
+          "name": "近距重击",
+          "synergy": "额外弹药延长霰弹枪使用时间，果敢提高攻击检定以争取更多成功差值。",
+          "cards": [
+            "01029",
+            "01026",
+            "06111"
+          ],
+          "xp": 5
+        },
+        "sweep": {
+          "name": "稳定调查",
+          "synergy": "进入有线索地点后用田野工作提高检定值，手电筒压低隐蔽值，感知在成功时补牌。",
+          "cards": [
+            "03024",
+            "01087",
+            "01090"
+          ],
+          "xp": 0
+        },
+        "intercept": {
+          "name": "保护同伴",
+          "synergy": "英勇救援替队友承受攻击，泽维尔可分担同地点伤害或恐惧，紧急救助延长盟友承伤时间。",
+          "cards": [
+            "02106",
+            "03106",
+            "02105"
+          ],
+          "xp": 1
+        },
+        "steady": {
+          "name": "抗压周转",
+          "synergy": "真毅力分担队伍伤害，受创时用我见过更糟的事抵消冲击并获得资源，保持状态以利用坚定的检定图标。",
+          "cards": [
+            "02261",
+            "03021",
+            "05022"
+          ],
+          "xp": 4
+        },
+        "camera": {
+          "name": "清空地点",
+          "synergy": "美术生补免检线索；清空地点时相机积累证据，破解案件提供继续调查的资源。",
+          "cards": [
+            "05154",
+            "02149",
+            "05110"
+          ],
+          "xp": 0
+        },
+        "ranged": {
+          "name": "支援射击",
+          "synergy": "用清洁套件为柯尔特供弹，枪法精准使一次射击能支援相邻地点。",
+          "cards": [
+            "03020",
+            "10020",
+            "04104"
+          ],
+          "xp": 1
+        },
+        "crowd": {
+          "name": "聚敌扫射",
+          "synergy": "让我来处理可接手队友抽到的非险恶敌人，聚敌后用火焰喷射器分配伤害，冒险者补充弹药。",
+          "cards": [
+            "04305",
+            "04018",
+            "03022"
+          ],
+          "xp": 5
+        }
+      },
+      "round_offers": [
+        [
+          "breach",
+          "forensics",
+          "shotgun"
+        ],
+        [
+          "sidearm",
+          "patrol",
+          "crowd"
+        ],
+        [
+          "counter",
+          "intercept",
+          "steady"
+        ],
+        [
+          "sweep",
+          "ranged",
+          "triage"
+        ],
+        [
+          "camera",
+          "deploy",
+          "team-supply"
+        ],
+        [
+          "sidearm",
+          "triage",
+          "forensics"
+        ],
+        [
+          "counter",
+          "deploy",
+          "steady"
+        ],
+        [
+          "sweep",
+          "patrol",
+          "crowd"
+        ],
+        [
+          "camera",
+          "intercept",
+          "team-supply"
+        ],
+        [
+          "breach",
+          "ranged",
+          "shotgun"
+        ]
+      ],
+      "sample_decks": 6
+    },
+    "01002": {
+      "name": "Daisy Walker",
+      "allowed_factions_max_level": {
+        "seeker": 5,
+        "neutral": 5,
+        "mystic": 2
+      },
+      "required_outside_30": {
+        "signature": "01008",
+        "signature_weakness": "01009",
+        "random_basic_weakness_base": 1
+      },
+      "cards": {
+        "01030": {
+          "name": "Magnifying Glass",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tool"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "调查检定常驻加成",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01030",
+          "sample_decks_with_print": 2
+        },
+        "01033": {
+          "name": "Dr. Milan Christopher",
+          "subtitle": "Professor of Entomology",
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "调查加成与经济",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01033",
+          "sample_decks_with_print": 3
+        },
+        "01090": {
+          "name": "Perception",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "core",
+          "role": "调查检定与过牌",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01090",
+          "sample_decks_with_print": 5
+        },
+        "02108": {
+          "name": "Pathfinder",
+          "subtitle": null,
+          "level": 1,
+          "xp": 1,
+          "type": "asset",
+          "traits": [
+            "Talent"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "免费移动",
+          "pack_code": "tmm",
+          "source": "https://arkhamdb.com/card/02108",
+          "sample_decks_with_print": 1
+        },
+        "03024": {
+          "name": "Fieldwork",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Talent"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "进入有线索地点后加值",
+          "pack_code": "ptc",
+          "source": "https://arkhamdb.com/card/03024",
+          "sample_decks_with_print": 0
+        },
+        "04306": {
+          "name": "Vantage Point",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "揭示地点时调整线索与隐蔽值",
+          "pack_code": "sha",
+          "source": "https://arkhamdb.com/card/04306",
+          "sample_decks_with_print": 0
+        },
+        "01043": {
+          "name": "Cryptic Research",
+          "subtitle": null,
+          "level": 4,
+          "xp": 4,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "快速大量抽牌",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01043",
+          "sample_decks_with_print": 1
+        },
+        "06159": {
+          "name": "Dream-Enhancing Serum",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Science"
+          ],
+          "slot": "Arcane",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "同名手牌与抽牌支持",
+          "pack_code": "tsh",
+          "source": "https://arkhamdb.com/card/06159",
+          "sample_decks_with_print": 4
+        },
+        "05026": {
+          "name": "Curiosity",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "大手牌检定支援",
+          "pack_code": "tcu",
+          "source": "https://arkhamdb.com/card/05026",
+          "sample_decks_with_print": 3
+        },
+        "05024": {
+          "name": "Fingerprint Kit",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tool"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "一次调查多取线索",
+          "pack_code": "tcu",
+          "source": "https://arkhamdb.com/card/05024",
+          "sample_decks_with_print": 4
+        },
+        "01039": {
+          "name": "Deduction",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "成功调查追加线索",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01039",
+          "sample_decks_with_print": 2
+        },
+        "05110": {
+          "name": "Crack the Case",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "清空地点后分配资源",
+          "pack_code": "tsn",
+          "source": "https://arkhamdb.com/card/05110",
+          "sample_decks_with_print": 3
+        },
+        "03270": {
+          "name": "Ward of Protection",
+          "subtitle": null,
+          "level": 2,
+          "xp": 2,
+          "type": "event",
+          "traits": [
+            "Spell",
+            "Spirit"
+          ],
+          "slot": null,
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "取消自己或队友遭遇的诡计揭示效果",
+          "pack_code": "bsr",
+          "source": "https://arkhamdb.com/card/03270",
+          "sample_decks_with_print": 0
+        },
+        "05032": {
+          "name": "Deny Existence",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Spell",
+            "Paradox"
+          ],
+          "slot": null,
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "core",
+          "role": "忽略一次符合条件的遭遇或攻击损失",
+          "pack_code": "tcu",
+          "source": "https://arkhamdb.com/card/05032",
+          "sample_decks_with_print": 3
+        },
+        "03191": {
+          "name": "Logical Reasoning",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "恐惧回复或移除恐怖诡计",
+          "pack_code": "apot",
+          "source": "https://arkhamdb.com/card/03191",
+          "sample_decks_with_print": 0
+        },
+        "06279": {
+          "name": "Old Book of Lore",
+          "subtitle": null,
+          "level": 3,
+          "xp": 3,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tome"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "典籍搜索与折扣出牌",
+          "pack_code": "wgd",
+          "source": "https://arkhamdb.com/card/06279",
+          "sample_decks_with_print": 0
+        },
+        "01032": {
+          "name": "Research Librarian",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "检索典籍与盟友承伤",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01032",
+          "sample_decks_with_print": 1
+        },
+        "06023": {
+          "name": "Astounding Revelation",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Research"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 3,
+          "myriad": true,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "搜索命中时获得资源或秘能",
+          "pack_code": "tde",
+          "source": "https://arkhamdb.com/card/06023",
+          "sample_decks_with_print": 0
+        },
+        "01060": {
+          "name": "Shrivelling",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Spell"
+          ],
+          "slot": "Arcane",
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "法术攻击",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01060",
+          "sample_decks_with_print": 0
+        },
+        "01059": {
+          "name": "Holy Rosary",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Charm"
+          ],
+          "slot": "Accessory",
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "意志加成与恐惧缓冲",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01059",
+          "sample_decks_with_print": 1
+        },
+        "01089": {
+          "name": "Guts",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "core",
+          "role": "意志检定与过牌",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01089",
+          "sample_decks_with_print": 0
+        },
+        "01041": {
+          "name": "Disc of Itzamna",
+          "subtitle": "Protective Amulet",
+          "level": 2,
+          "xp": 2,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Relic"
+          ],
+          "slot": "Accessory",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "新生非精英敌人防御",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01041",
+          "sample_decks_with_print": 0
+        },
+        "01036": {
+          "name": "Mind over Matter",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "智力替代战斗或敏捷",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01036",
+          "sample_decks_with_print": 1
+        },
+        "02022": {
+          "name": "Shortcut",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight",
+            "Tactic"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "快速移动",
+          "pack_code": "dwl",
+          "source": "https://arkhamdb.com/card/02022",
+          "sample_decks_with_print": 6
+        },
+        "02303": {
+          "name": "Deciphered Reality",
+          "subtitle": null,
+          "level": 5,
+          "xp": 5,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "多个已揭示地点取线索",
+          "pack_code": "litas",
+          "source": "https://arkhamdb.com/card/02303",
+          "sample_decks_with_print": 0
+        },
+        "02023": {
+          "name": "Seeking Answers",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "相邻地点取线索",
+          "pack_code": "dwl",
+          "source": "https://arkhamdb.com/card/02023",
+          "sample_decks_with_print": 1
+        },
+        "01037": {
+          "name": "Working a Hunch",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "快速免检取线索",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01037",
+          "sample_decks_with_print": 2
+        },
+        "09044": {
+          "name": "Grim Memoir",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tome"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "典籍调查与条件抽牌",
+          "pack_code": "tskp",
+          "source": "https://arkhamdb.com/card/09044",
+          "sample_decks_with_print": 0
+        },
+        "04157": {
+          "name": "Enraptured",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Practiced"
+          ],
+          "slot": null,
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "成功调查后补充充能或秘能",
+          "pack_code": "tbb",
+          "source": "https://arkhamdb.com/card/04157",
+          "sample_decks_with_print": 0
+        },
+        "04152": {
+          "name": "Truth from Fiction",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "补充资产秘能",
+          "pack_code": "tbb",
+          "source": "https://arkhamdb.com/card/04152",
+          "sample_decks_with_print": 0
+        },
+        "01042": {
+          "name": "Encyclopedia",
+          "subtitle": null,
+          "level": 2,
+          "xp": 2,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tome"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "提高调查员技能值",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01042",
+          "sample_decks_with_print": 0
+        },
+        "05231": {
+          "name": "Knowledge is Power",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "快速使用典籍或法术能力",
+          "pack_code": "uad",
+          "source": "https://arkhamdb.com/card/05231",
+          "sample_decks_with_print": 2
+        },
+        "03231": {
+          "name": "Eureka!",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "检定成功后检索",
+          "pack_code": "tpm",
+          "source": "https://arkhamdb.com/card/03231",
+          "sample_decks_with_print": 2
+        },
+        "06324": {
+          "name": "Abigail Foreman",
+          "subtitle": "Library Intern",
+          "level": 4,
+          "xp": 4,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "托管典籍与重复其能力",
+          "pack_code": "woc",
+          "source": "https://arkhamdb.com/card/06324",
+          "sample_decks_with_print": 0
+        },
+        "01035": {
+          "name": "Medical Texts",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tome"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "典籍治疗",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01035",
+          "sample_decks_with_print": 1
+        },
+        "01093": {
+          "name": "Unexpected Courage",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "core",
+          "role": "百搭检定支援",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01093",
+          "sample_decks_with_print": 0
+        },
+        "02149": {
+          "name": "Art Student",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "进场免检取线索",
+          "pack_code": "tece",
+          "source": "https://arkhamdb.com/card/02149",
+          "sample_decks_with_print": 1
+        },
+        "02020": {
+          "name": "Laboratory Assistant",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic",
+            "Science"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "进场抽牌与手牌上限",
+          "pack_code": "dwl",
+          "source": "https://arkhamdb.com/card/02020",
+          "sample_decks_with_print": 6
+        },
+        "03158": {
+          "name": "Calling in Favors",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Favor"
+          ],
+          "slot": null,
+          "factions": [
+            "neutral"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "neutral"
+          ],
+          "zone": "experimental",
+          "role": "回收盟友并寻找替补",
+          "pack_code": "tuo",
+          "source": "https://arkhamdb.com/card/03158",
+          "sample_decks_with_print": 0
+        },
+        "06116": {
+          "name": "Scroll of Prophecies",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tome"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "典籍行动补牌",
+          "pack_code": "sfk",
+          "source": "https://arkhamdb.com/card/06116",
+          "sample_decks_with_print": 4
+        },
+        "01058": {
+          "name": "Forbidden Knowledge",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Talent"
+          ],
+          "slot": null,
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "恐惧换资源",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01058",
+          "sample_decks_with_print": 0
+        },
+        "04234": {
+          "name": "Sacrifice",
+          "subtitle": null,
+          "level": 1,
+          "xp": 1,
+          "type": "event",
+          "traits": [
+            "Ritual"
+          ],
+          "slot": null,
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "弃置术士资产换牌或资源",
+          "pack_code": "tcoa",
+          "source": "https://arkhamdb.com/card/04234",
+          "sample_decks_with_print": 0
+        },
+        "08107": {
+          "name": "Ice Pick",
+          "subtitle": null,
+          "level": 3,
+          "xp": 3,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tool",
+            "Melee"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker",
+            "survivor"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "弃置工具换额外线索或伤害",
+          "pack_code": "eoep",
+          "source": "https://arkhamdb.com/card/08107",
+          "sample_decks_with_print": 0
+        },
+        "08104": {
+          "name": "Professor William Webb",
+          "subtitle": "Finder of Hidden Connections",
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Ally",
+            "Miskatonic"
+          ],
+          "slot": "Ally",
+          "factions": [
+            "seeker",
+            "survivor"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "调查时回收弃牌物品",
+          "pack_code": "eoep",
+          "source": "https://arkhamdb.com/card/08104",
+          "sample_decks_with_print": 0
+        },
+        "02227": {
+          "name": "Inquiring Mind",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "skill",
+          "traits": [
+            "Innate"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "有线索地点的百搭检定支援",
+          "pack_code": "uau",
+          "source": "https://arkhamdb.com/card/02227",
+          "sample_decks_with_print": 1
+        },
+        "01031": {
+          "name": "Old Book of Lore",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Item",
+            "Tome"
+          ],
+          "slot": "Hand",
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "core",
+          "role": "典籍行动搜索抽牌",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01031",
+          "sample_decks_with_print": 1
+        },
+        "03026": {
+          "name": "No Stone Unturned",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "event",
+          "traits": [
+            "Insight"
+          ],
+          "slot": null,
+          "factions": [
+            "seeker"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "seeker"
+          ],
+          "zone": "experimental",
+          "role": "搜索关键牌",
+          "pack_code": "ptc",
+          "source": "https://arkhamdb.com/card/03026",
+          "sample_decks_with_print": 0
+        },
+        "01062": {
+          "name": "Arcane Studies",
+          "subtitle": null,
+          "level": 0,
+          "xp": 0,
+          "type": "asset",
+          "traits": [
+            "Talent"
+          ],
+          "slot": null,
+          "factions": [
+            "mystic"
+          ],
+          "title_limit": 2,
+          "myriad": false,
+          "deckbuilding_access": [
+            "mystic"
+          ],
+          "zone": "experimental",
+          "role": "资源换意志或智力",
+          "pack_code": "core",
+          "source": "https://arkhamdb.com/card/01062",
+          "sample_decks_with_print": 0
+        }
+      },
+      "packs": {
+        "lens": {
+          "name": "基础调查",
+          "synergy": "放大镜与米兰提高智力，用感知争取成功并补牌，米兰在成功调查后回收资源。",
+          "cards": [
+            "01030",
+            "01033",
+            "01090"
+          ],
+          "xp": 0
+        },
+        "scout": {
+          "name": "抢先勘察",
+          "synergy": "探路者免费进入新地点，田野工作强化下一次检定，制高点利用揭示地点的时机调配线索。",
+          "cards": [
+            "02108",
+            "03024",
+            "04306"
+          ],
+          "xp": 1
+        },
+        "big-hand": {
+          "name": "大手牌研究",
+          "synergy": "神秘研究快速补牌，梦境强化血清利用同名手牌，求知欲把较大的手牌转成检定图标。",
+          "cards": [
+            "01043",
+            "06159",
+            "05026"
+          ],
+          "xp": 4
+        },
+        "clue-burst": {
+          "name": "集中取证",
+          "synergy": "指纹工具和推理可以放入同一次调查，尽快拿完地点线索，再用破解案件回收费用。",
+          "cards": [
+            "05024",
+            "01039",
+            "05110"
+          ],
+          "xp": 0
+        },
+        "contingency": {
+          "name": "遭遇应急",
+          "synergy": "升级防护结界可保护队友，否认存在应对自己遭受的损失，逻辑推理提供事后恢复。",
+          "cards": [
+            "03270",
+            "05032",
+            "03191"
+          ],
+          "xp": 2
+        },
+        "book-engine": {
+          "name": "典籍检索",
+          "synergy": "研究馆员找典籍并能承伤；古卷之书持续搜索并以秘能帮助出牌，搜索命中惊人发现可取资源或回补秘能。",
+          "cards": [
+            "06279",
+            "01032",
+            "06023"
+          ],
+          "xp": 3
+        },
+        "spell-fight": {
+          "name": "法术自保",
+          "synergy": "圣洁念珠提高意志，胆量支援关键检定，枯萎术让意志转为战斗能力。",
+          "cards": [
+            "01060",
+            "01059",
+            "01089"
+          ],
+          "xp": 0
+        },
+        "escape": {
+          "name": "脱离接触",
+          "synergy": "伊兹塔姆纳之碟处理新生的非精英敌人，心胜于物帮助闪避，捷径拉开距离。",
+          "cards": [
+            "01041",
+            "01036",
+            "02022"
+          ],
+          "xp": 2
+        },
+        "wide-clues": {
+          "name": "跨点取证",
+          "synergy": "破解现实按其他已揭示地点扩大调查收益；寻求答案与灵光一闪处理分散的剩余线索。",
+          "cards": [
+            "02303",
+            "02023",
+            "01037"
+          ],
+          "xp": 5
+        },
+        "memoir": {
+          "name": "反复研读",
+          "synergy": "用灰暗回忆录调查，出神入化在成功调查后补秘能，从虚构中寻真可在关键回合补给。",
+          "cards": [
+            "09044",
+            "04157",
+            "04152"
+          ],
+          "xp": 0
+        },
+        "reference": {
+          "name": "团队参考",
+          "synergy": "百科全书给同地点调查员加值，知识就是力量另开典籍能力窗口，灵光乍现帮助检定并搜牌。",
+          "cards": [
+            "01042",
+            "05231",
+            "03231"
+          ],
+          "xp": 2
+        },
+        "conservation": {
+          "name": "典籍支援",
+          "synergy": "阿比盖尔托管医学文献并可重复它的行动能力，用意外勇气帮助通过治疗所需检定。",
+          "cards": [
+            "06324",
+            "01035",
+            "01093"
+          ],
+          "xp": 4
+        },
+        "visitors": {
+          "name": "轮换助理",
+          "synergy": "美术生与实验室助理分别用进场能力取线索和抽牌，寻求帮助回收一位盟友并寻找下一位。",
+          "cards": [
+            "02149",
+            "02020",
+            "03158"
+          ],
+          "xp": 0
+        },
+        "spent-assets": {
+          "name": "耗材周转",
+          "synergy": "预言卷轴以典籍行动补牌，禁忌知识提供资源，卷轴秘能耗尽后，或禁忌知识用掉最后一枚秘能前，可用牺牲换牌或资源。",
+          "cards": [
+            "06116",
+            "01058",
+            "04234"
+          ],
+          "xp": 1
+        },
+        "tools": {
+          "name": "工具循环",
+          "synergy": "升级冰锥在成功调查时可弃置以追加线索，韦布教授可在后续调查回收物品，求知若渴在有线索地点支援检定。",
+          "cards": [
+            "08107",
+            "08104",
+            "02227"
+          ],
+          "xp": 3
+        },
+        "early-book": {
+          "name": "起步典籍",
+          "synergy": "古卷之书搜索手牌，直觉帮助找到关键组件，神秘学研究把资源转为意志或智力检定加值。",
+          "cards": [
+            "01031",
+            "03026",
+            "01062"
+          ],
+          "xp": 0
+        }
+      },
+      "round_offers": [
+        [
+          "lens",
+          "scout",
+          "wide-clues"
+        ],
+        [
+          "clue-burst",
+          "escape",
+          "conservation"
+        ],
+        [
+          "spell-fight",
+          "reference",
+          "tools"
+        ],
+        [
+          "memoir",
+          "spent-assets",
+          "big-hand"
+        ],
+        [
+          "early-book",
+          "contingency",
+          "book-engine"
+        ],
+        [
+          "spell-fight",
+          "scout",
+          "conservation"
+        ],
+        [
+          "contingency",
+          "book-engine",
+          "clue-burst"
+        ],
+        [
+          "memoir",
+          "escape",
+          "tools"
+        ],
+        [
+          "visitors",
+          "reference",
+          "big-hand"
+        ],
+        [
+          "lens",
+          "spent-assets",
+          "wide-clues"
+        ]
+      ],
+      "sample_decks": 8
+    }
+  }
+}

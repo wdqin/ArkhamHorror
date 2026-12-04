@@ -1,0 +1,6 @@
+Catalog 4f0b3d56c4f8c55d38ed32ca4a651317ab59821f: 86 distinct print IDs
+Roland Banks: versions=45 (core=12, experimental=33), packs=15, full_paths=59049, dead_ends=0, size=30, XP=0..40, published_decks=6
+Daisy Walker: versions=48 (core=11, experimental=37), packs=16, full_paths=59049, dead_ends=0, size=30, XP=0..38, published_decks=8
+Roland Banks R6: ['sidearm', 'triage', 'forensics'] -> B (triage), XP 7->10, extra basic weaknesses 0->1
+Daisy Walker R7: ['contingency', 'book-engine', 'clue-burst'] -> B (book-engine), XP 11->14, extra basic weaknesses 1->1
+PASS

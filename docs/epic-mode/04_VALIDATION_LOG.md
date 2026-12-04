@@ -1,6 +1,6 @@
 # 验证日志与阶段决策 | 史诗模式
 
-这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01，2026-12-04 已核验 T02 和 T03。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
+这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01，2026-12-04 已核验 T02、T03 和 T04。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
 
 ## 1. 当日记录（每次复制一份，尽量5行）
 
@@ -169,3 +169,42 @@ stack --lock-file error-on-write --no-terminal --jobs 4 test --fast \
 **实测输出。** 交付分支聚焦运行 `2 examples, 0 failures`，引擎初始种子 `571520528507581043`，实体牌 `d313a0c2-c7b6-4e60-b48a-a5d3a0053188`。对照三组依次输出 `resources=5->8`、`5->9`、`5->8`，均为 `actions=3->2`。另在 `backend/arkham-api/` 运行本次构建的完整 `.stack-work/dist/x86_64-linux/ghc-9.12.2/build/spec/spec --seed 303 +RTS -N4 -RTS`，结果 `581 examples, 0 failures`。Hspec 的 303 用于测试运行；引擎初始种子和牌 UUID 随运行生成，三臂在同一次运行中共享它们。[原始输出节选](evidence/t03/engine-test.txt)
 
 **范围与限制。** 初次复用编译缓存时缺少 HIE 文件，主动中断该次构建，补齐同版缓存后，交付分支的库和测试正常构建。聚焦测试耗时 0.1764 秒，全套 Hspec 16.8438 秒，均不含编译。T02 的独立建局、两副合法卡组、双控行动和刷新续玩已从原日志复核，本次没有重开 T02。实验没有改数据库、原试玩存档或前端。D3 工程结论为继续集成，可进入 T04；未来接入选定的整局异变时可复用“局内标识 → 修正器 → 原版结算 → 关闭对照”这条路径。Owner / Agent 总用时未计，已有缓存时预计 5 分钟可复核。
+
+<a id="t04-evidence"></a>
+## 2026-12-04 · D4 / T04 候选池与三张卡包 · 通过
+
+**交付给 T05。** 读取 `docs/epic-mode/data/t04/pool.json`。版本 1 数据包含经典 Roland 和 Daisy 的候选版本、每组三张的协同理由、包 XP 与十轮菜单。每张普通牌都有原名、印次 ID、卡包、等级/XP、功能、分区、构筑入口、同名上限与出处。卡库基线为 `834d2bdf9feafc1df0fa81fcbede3e6f5482772c`。固定核心及实验区按手工样本划分，独立附上公开牌表样本的入表次数。[数据与读取示例](data/t04/README.md) · [候选池](data/t04/pool.json)
+
+| 经典调查员 | 固定核心 + 实验版本 | 三张包 | 穷举的十轮路径 | 中途无合法选项 | 全部终局 |
+|---|---:|---:|---:|---:|---|
+| Roland Banks · 01001 | 12 + 33 | 15 | 59,049 | 0 | 均为 30 张，0–40 XP |
+| Daisy Walker · 01002 | 11 + 37 | 16 | 59,049 | 0 | 均为 30 张，0–38 XP |
+
+逐卡对照固定卡库，检查职业/等级、特殊准入、同名跨级别的合计上限、签名和基础弱点要求。对每位调查员，从空主牌起遍历固定菜单的所有分支，每个可到达的选牌点均有三个合法包，各占一个 XP 档。所有终局均低于独立模式的 49 XP 上限。签名与弱点在 30 张主牌外处理。后台 `Arkham.PlayerCard.allPlayerCards` 查到全部 86 个不同版号（两池共享 7 个）。本次使用只读卡库与注册表，没有创建对局或写入试玩存档。[离线校验器](data/t04/validate.py) · [实测输出](evidence/t04/validation.txt)
+
+**社区样本。** 2025-10-01 至 10-14 的 ArkhamDB 公共日期接口共返回 143 条发布记录；筛选后 Roland 6 副、Daisy 8 副。按精确印次计，Roland 的 Machete（01020）出现在 2/6 副，Daisy 的 Perception（01090）出现在 5/8 副、Shortcut（02022）出现在 6/8 副。可按日期与牌表 ID 检查匹配结果。样本小、未按作者去重，不能据此确定全社区按功能 Top-K。[样本与牌表编号](data/t04/published-sample.json) · [取样口径](data/t04/README.md#来源和证据)
+
+**手工盲选，1 位 Game Director，2 次选择。** 选择、XP、弱点变化与理由取自 Owner 的反馈。原记录没有六包的逐卡编号；下表按已知局面重建，括号为整包 XP。对应版号、协同说明在数据文件中，能到达两个局面的前序选包在反馈文件中。[反馈与重建路径](data/t04/feedback.json)
+
+| 局面 | A | B（实际选择的位置） | C |
+|---|---|---|---|
+| Roland 第 6/10 轮，7 XP | .45 Automatic、Prepared for the Worst、Overpower（0） | Medical Student、First Aid (3)、Inspiring Presence（3） | Magnifying Glass (1)、Deduction、Working a Hunch（1） |
+| Daisy 第 7/10 轮，11 XP | Ward of Protection (2)、Deny Existence、Logical Reasoning（2） | Old Book of Lore (3)、Research Librarian、Astounding Revelation（3） | Fingerprint Kit、Deduction、Crack the Case（0） |
+
+- **Roland 选 B，7 → 10 XP，额外基础弱点 0 → 1。** 两把普通武器加上专属枪已能应敌，之后还能补牌。A 仍有竞争力，这次空盟友位和回复更重要。重建的 B 用医学生进场治疗并承伤，配合升级急救和能治疗、重整盟友的技能。
+- **Daisy 选 B，11 → 14 XP，额外基础弱点维持 1。** A 的应急和 C 的取证提速都有吸引力。Owner 表示《Old Book of Lore》未满两张时基本必拿。重建的 B 用馆员找书兼承伤，古卷和馆员的搜索都能触发惊人发现；古卷的秘能可帮助打出找到的牌。
+- 六包均被认为对角色有意义，两轮都没有整轮拒选。反馈只说明上述局面中的取舍，战斗、取证和防御方向均保留。后续可固定 Daisy 的三包，只变已选古卷数量或版本。若已有两张，B 会超限，复测应记录为不可选；比较偏好时可用零张与一张、或一张不同版本的合法局面。
+
+**复核。** 从仓库根目录运行第一条命令即可复现两次反馈的数值与全路径结果。第二段为可选的引擎注册表核对，使用 T01/T03 已编译的 Stack 环境。
+
+```sh
+python3 docs/epic-mode/data/t04/validate.py
+
+jq -r '[.investigators[].cards | keys[]] | unique[]' docs/epic-mode/data/t04/pool.json |
+  (cd backend && stack exec -- ghc -package arkham-api \
+    -e 'import qualified Arkham.PlayerCard as P' -e 'import qualified Arkham.Card.CardCode as C' \
+    -e 'import qualified Data.Map.Strict as M' -e 'import qualified Data.Text as T' \
+    -e 'do { ids <- lines <$> getContents; let {missing = [c | c <- ids, M.notMember (C.CardCode (T.pack c)) P.allPlayerCards]}; print (length ids, missing); if null missing then return () else fail "missing card definitions" }')
+```
+
+实际输出末行为 `PASS`；注册表返回 `(86,[])`。覆盖范围为不启用 Taboo、独立核算的两副数字卡组，以及交付的固定十轮菜单。随机改排、疲劳后的重新抽包、双人实机轮抽计时、卡组导出导入与包内效果的实战表现尚未验收。T05 可直接接入，D6 原型门仍待后续测试。Owner 与 Agent 实际总用时未计，预计 5 分钟可复核本条。

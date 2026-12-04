@@ -1,0 +1,33 @@
+{
+  "source": "Owner 提供的手工盲选反馈",
+  "participants": 1,
+  "participant_role": "Game Director",
+  "choices": 2,
+  "whole_round_rejections": 0,
+  "overall": "六包都对角色有意义。",
+  "reconstruction": "轮次、选择、XP、额外弱点与取舍来自反馈。三个包的逐卡版本和能到达该局面的前序路径为 T04 重建。",
+  "cases": [
+    {
+      "investigator": "01001",
+      "round": 6,
+      "offers": ["sidearm", "triage", "forensics"],
+      "choice": "B",
+      "xp": [7, 10],
+      "extra_basic_weaknesses": [0, 1],
+      "reason": "A 仍是有竞争力的备选。已经有两把普通武器加专属枪，之后还能补牌，当前更缺盟友和回复。",
+      "witness_prior_picks": ["breach", "sidearm", "steady", "sweep", "team-supply"]
+    },
+    {
+      "investigator": "01002",
+      "round": 7,
+      "offers": ["contingency", "book-engine", "clue-burst"],
+      "choice": "B",
+      "xp": [11, 14],
+      "extra_basic_weaknesses": [1, 1],
+      "reason": "A 的应急和 C 的调查提速都有吸引力。《Old Book of Lore》不足两张时，Owner 基本必拿。配套检索、承伤与搜索收益强化了这次选择。",
+      "witness_prior_picks": ["lens", "conservation", "reference", "big-hand", "early-book", "scout"]
+    }
+  ],
+  "follow_up": "保留 Daisy 三包，只改变已选 Old Book of Lore 的数量或版本。可在零张与一张、或一张不同版本之间比较。已有两张时 B 会超同名上限，记为不可选，不能据此推断偏好反转。",
+  "use": "qualitative_only"
+}
