@@ -43,7 +43,7 @@
 
 ### [x] T03 最小异变接入 Spike（D3）
 
-2026-12-04 验收通过。《The Gathering》独立剧本引擎测试中，同一张 Emergency Cache 在开关默认关闭、开启、开启后关闭时分别获得 3、4、3 资源。D3 技术结论为继续集成。[对照数据与复现命令](04_VALIDATION_LOG.md#t03-evidence)
+2026-12-04 验收通过。《The Gathering》独立剧本引擎测试中，同一张 Emergency Cache 在开关默认关闭、开启、开启后关闭时分别获得 3、4、3 资源。可进入 T04 候选池准备。[总控交接摘要](04_VALIDATION_LOG.md#d3-summary) · [对照数据与复现命令](04_VALIDATION_LOG.md#t03-evidence)
 
 - 追踪卡牌定义、实体卡、效果结算、全局 modifier/窗口、模式标识、前端规则文本和存档路径。
 - 在独立实验中尝试一个可撤销的模式限定变化（例如单张事件资源效果或一次全局 modifier）；不要求完整泛化。证明该变化实际触发且关闭后恢复原行为。
