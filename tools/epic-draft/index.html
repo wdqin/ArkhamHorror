@@ -1,18 +1,30 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>阿卡姆 · 双人轮抽</title>
-<link rel="stylesheet" href="/draft.css">
-<header><span lang="en">ARKHAM HORROR</span><span>史诗模式 / 双人轮抽</span></header>
-<main><p id="notice" role="status">正在载入已验收的卡池…</p>
-<section id="intro" hidden><p class="eyebrow">独立模式 · 固定菜单</p><h1>双人轮抽</h1>
-<p>每轮依次为 Roland Banks 和 Daisy Walker 各选一个三张包。十轮后确认两副牌表，再导入独立剧本。</p>
-<button id="start">开始选牌</button></section>
-<div id="play" hidden>
-<div class="title"><div><p class="eyebrow" id="round"></p><h1 id="heading"></h1></div><span id="progress"></span></div>
-<div class="meters" id="meters"></div>
-<section id="options" aria-label="本轮卡包"></section><div id="actions"></div>
-<section id="decks" aria-label="已选牌"></section>
-</div></main>
-<script type="module" src="/draft.js"></script>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>阿卡姆 · 双人轮抽</title>
+  <link rel="stylesheet" href="/draft.css" />
+  <header><span lang="en">ARKHAM HORROR</span><span>史诗模式 / 双人轮抽</span></header>
+  <main>
+    <p id="notice" role="status">正在载入已验收的卡池…</p>
+    <section id="intro" hidden>
+      <p class="eyebrow">独立模式 · 固定菜单</p>
+      <h1>双人轮抽</h1>
+      <p>每轮依次为 Roland Banks 和 Daisy Walker 各选一个三张包。十轮后确认两副牌表，再导入独立剧本。</p>
+      <button id="start">开始选牌</button>
+    </section>
+    <div id="play" hidden>
+      <div class="title">
+        <div>
+          <p class="eyebrow" id="round"></p>
+          <h1 id="heading"></h1>
+        </div>
+        <span id="progress"></span>
+      </div>
+      <div class="meters" id="meters"></div>
+      <section id="options" aria-label="本轮卡包"></section>
+      <div id="actions"></div>
+      <section id="decks" aria-label="已选牌"></section>
+    </div>
+  </main>
+  <script type="module" src="/draft.js"></script>
 </html>

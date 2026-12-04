@@ -1,6 +1,6 @@
 # 验证日志与阶段决策 | 史诗模式
 
-这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01，2026-12-04 已核验 T02、T03 和 T04。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
+这是轻量、持续追加的记录，不要求另写每日周报。2026-12-03 已核验 T01，2026-12-04 已核验 T02、T03、T04 和 T05。任务清单见 [03_PHASE0_TASKS.md](03_PHASE0_TASKS.md)。
 
 ## 1. 当日记录（每次复制一份，尽量5行）
 
@@ -24,7 +24,7 @@
 
 | ID | 真实/合成 | 角色/种子 | 用时 | 两人XP/弱点 | 合法/可导入 | 关键选择或失败原因 |
 |---|---|---|---|---|---|---|
-| DRAFT-01 |  |  |  |  |  |  |
+| DRAFT-01 | Agent 逐次操作页面 | Roland、Daisy / T04 固定菜单 | 83.519 秒 | 18 XP / 额外 1；21 XP / 额外 2 | 30+30 张主牌，同局导入通过 | 两次指定阈值均复现，[逐选记录](evidence/t05/run/draft.json) |
 | DRAFT-02 |  |  |  |  |  |  |
 | DRAFT-03 |  |  |  |  |  |  |
 
@@ -56,7 +56,7 @@ T03 在《The Gathering》的内存引擎测试中复制了同一起始局面。
 这说明剧本可以按局启用资源修正器，关闭后恢复卡牌的原版结算。额外的 1 资源是验证开关的临时数值；正式异变的数值、前端展示及整局体验留待后续验收。下一任务是为 Roland 和 Daisy 准备合法候选卡池。[T03 接入位置与复现命令](#t03-evidence) · [任务清单](03_PHASE0_TASKS.md)
 
 ### D6 · 原型
-- 轮抽、XP、合法性及导入：未测
+- T05 已验证固定菜单、双人 XP、两副牌同局实机导入。[记录](#t05-evidence)
 - 疲劳状态与复现：未测
 - 结论：待确认
 
@@ -64,7 +64,7 @@ T03 在《The Gathering》的内存引擎测试中复制了同一起始局面。
 
 | 假设 | 目标 | 实际证据 | 结论 |
 |---|---|---|---|
-| H1 轮抽 | ≥3次计时，中位数≤10分钟；≥100组合法性抽样；至少2组实际导入 | 未测 | 未定 |
+| H1 轮抽 | ≥3次计时，中位数≤10分钟；≥100组合法性抽样；至少2组实际导入 | T05 一组双人牌表实机导入，Agent 一次交互计时；真人计时及其余样本待测 | 未定 |
 | H2 趣味 | ≥2次选卡偏好变化、≥1次局内策略变化；Owner愿意再玩 | 未测 | 未定 |
 | H3 工程 | 至少一个整局异变在真实引擎运行且原版回归 | 未测 | 未定 |
 | H4 可持续 | Owner预算约14小时；记录Agent耗时和扩展成本 | 未测 | 未定 |
@@ -208,3 +208,35 @@ jq -r '[.investigators[].cards | keys[]] | unique[]' docs/epic-mode/data/t04/poo
 ```
 
 实际输出末行为 `PASS`；注册表返回 `(86,[])`。覆盖范围为不启用 Taboo、独立核算的两副数字卡组，以及交付的固定十轮菜单。随机改排、疲劳后的重新抽包、双人实机轮抽计时、卡组导出导入与包内效果的实战表现尚未验收。T05 可直接接入，D6 原型门仍待后续测试。Owner 与 Agent 实际总用时未计，预计 5 分钟可复核本条。
+
+<a id="t05-evidence"></a>
+## 2026-12-04 · D5 / T05 双人轮抽与 XP meter · 工程验收通过
+
+**打开试玩。** 在本地分支 `acceptance/t05` 的仓库根目录运行 `python3 tools/epic-draft/serve.py`，用浏览器打开 `http://127.0.0.1:3000/` 并点“开始选牌”。Cloud 预览使用同一命令加 `--host 0.0.0.0`。轮抽本身只需 Python 3 和浏览器。每轮先 Roland、后 Daisy，选包后单独确认，可展开任一人的已选牌；最终确认后可分别下载两副牌和整次选择记录。[页面与启动器](../../tools/epic-draft/)
+
+**版本。** 轮抽与原始实测证据提交为 `641e4e9fc7bbcd719855906c42cb90c4856aa48a`。启动器核验基线 `2991686e716efcaddf0ee87d8b0bd1d4c501e22b` 的 `pool.json`（SHA-256 `4e98499779970c4d592ce5caead2a3867f2afca14c393d25da3dff8e12957d56`）。页面通过调查员 ID 读取 `round_offers[轮次-1]`；每个选项显示牌名、等级、版号、整包 XP 和选前/选后累计代价。每次确认按角色重算职业、等级、同名上限、牌数和 XP。T04 固定菜单穷举复跑通过。[支持的构筑规则](data/t04/README.md)
+
+| 调查员 | 各轮选择（第 1 至 10 轮） | 实测预览与队友状态 | 最终牌表 |
+|---|---|---|---|
+| Roland | A A C A C B B B B C | 第 6 轮 B 前线救护，7 → 10 XP、额外弱点 0 → 1；Daisy 保持 10 XP、额外 1 | 30 张主牌，18 XP；签名 01006、专属弱点 01007、基础 1 + 额外 1，共 34 张 |
+| Daisy | A C B C A B B B A C | 第 7 轮 B 典籍检索，11 → 14 XP、额外弱点 1 → 1；Roland 保持 11 XP、额外 1 | 30 张主牌，21 XP；签名 01008、专属弱点 01009、基础 1 + 额外 2，共 35 张 |
+
+两副牌确认时，从 T02 初版核心盒的十张实体基础弱点中无放回抽取。Roland 抽到 Amnesia（01096）、Haunted（01098）；Daisy 抽到 Paranoia（01097）、Hypochondria（01100）、Psychosis（01099）。归档导出可复用同一组弱点，新轮抽会重新抽取。`mainDecks` 是 30 张主牌的逐版计数，导出牌表的 `slots` 含签名及全部弱点。[20 次选择记录](evidence/t05/run/draft.json) · [Roland 导出](evidence/t05/run/01001.json) · [Daisy 导出](evidence/t05/run/01002.json)
+
+**计时。** Codex 通过交互脚本逐次读取选项、输入 A/B/C 并最终确认，Playwright 将每次输入落实为 Chromium 的页面点击。浏览器用 `performance.timeOrigin + performance.now()` 记录首组三包渲染到两副牌表最终确认，实测 **83.519 秒**，含逐次操作与页面断言等待；下载、导入、建局在计时外。无人工输入的独立自动回放首次 **3.221 秒**，整理排版后复跑 **2.535 秒**，每次均核对 60 个选项预览、40 个确认后的角色状态。真人时长和趣味评价留给 Game Director。[交互及重放脚本](evidence/t05/play.py) · [自动回放输出](evidence/t05/run/replay.txt)
+
+**实际导入。** 复用 T02 测试账号、原版引擎 `6ca3a2d89856daaabf76fd78cf28e8a340ddd604`、已有数据库，新开 Easy / Solo / 双人《The Gathering》。建局参数 `campaignId=null`、`scenarioId=01104`，对局 ID 为 `d3b18022-4a38-4481-a19b-e8716e98c6fa`。先从选包记录和固定卡库独立重算两副牌，再将下载的两份 JSON POST 到卡组接口。Roland 卡组 ID 为 `5821f0e4-df22-4000-a2a8-3f509920860f`，Daisy 为 `0918f53e-2c96-471d-9c58-9ae9833578e6`。API 回读时逐版逐张核对；同账号在两座选入对应卡组，正常设置进入第一轮，再将剧本 `mode.That.playerDecks` 的逐牌计数与导出比对，两次均完全一致。最终书房已揭示，步骤 8 为 `InvestigationPhase / InvestigatorTakesActionStep`，Roland 先手，双方各 5 资源、3 行动。仅对新局推进设置，保留原试玩存档。[导出哈希、API 回读、场内牌表与状态](evidence/t05/run/engine.jsonl)
+
+**复现。** 以下命令在仓库根目录运行。第一段需要轮抽服务和 Python Playwright / Chromium（实测 156.0.8078.79）；第二段另需原版 API 3002 和前端 3011，使用确定的导出再次创建两副卡组和一个新局。[原版服务启动步骤](#t02-evidence)
+
+```sh
+evidence=docs/epic-mode/evidence/t05
+out=$(mktemp -d)
+python3 "$evidence/play.py" --replay "$evidence/run/draft.json" --out "$out/replay"
+
+game_checkout=/workspace/ArkhamHorror
+(cd "$game_checkout/frontend" && HARNESS_API_BASE=http://127.0.0.1:3002/api/v1 node harness/cli.mjs login >/dev/null)
+python3 "$evidence/enter_game.py" --run "$evidence/run" --game-repo "$game_checkout" --out "$out/game.jsonl"
+```
+
+**失败与边界。** 本次交互、自动回放、导出及同局导入均通过。验收局停在首个调查行动前。随机改排、疲劳、新配包、完整剧本及真人体验尚未测。可进入 T06，D6 原型门仍待疲劳与种子测试。Owner 与 Agent 总工时未计。
